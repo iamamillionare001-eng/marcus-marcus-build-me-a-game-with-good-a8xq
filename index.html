@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON DRIFT — Orbital Runner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3D canvas mount -->
+  <div id="scene"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="stat">
+        <span class="stat-label">SCORE</span>
+        <span id="score" class="stat-value">0</span>
+      </div>
+      <div class="stat center">
+        <span class="stat-label">SPEED</span>
+        <span id="speed" class="stat-value">0</span>
+      </div>
+      <div class="stat right">
+        <span class="stat-label">BEST</span>
+        <span id="best" class="stat-value">0</span>
+      </div>
+    </div>
+    <div id="combo" class="combo hidden">COMBO x1</div>
+    <div id="nearmiss" class="nearmiss hidden">NEAR MISS!</div>
+  </div>
+
+  <!-- Menu -->
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1 class="title">NEON<span>DRIFT</span></h1>
+      <p class="subtitle">Orbital Runner</p>
+      <p class="tagline">Dodge the grid. Chase the glow. Don't crash.</p>
+      <div class="controls">
+        <div class="ctrl"><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> steer</div>
+        <div class="ctrl"><kbd>Space</kbd> jump</div>
+        <div class="ctrl"><kbd>Shift</kbd> slide</div>
+      </div>
+      <button id="startBtn" class="btn">▶ START RUN</button>
+      <p class="hint">Touch: swipe left/right to steer, tap to jump.</p>
+    </div>
+  </div>
+
+  <!-- Game Over -->
+  <div id="gameover" class="overlay hidden">
+    <div class="panel">
+      <h2 class="go-title">WRECKED</h2>
+      <div class="go-stats">
+        <div class="go-row"><span>Score</span><span id="finalScore">0</span></div>
+        <div class="go-row"><span>Best</span><span id="finalBest">0</span></div>
+        <div class="go-row"><span>Top Combo</span><span id="finalCombo">x1</span></div>
+      </div>
+      <button id="restartBtn" class="btn">↻ RUN AGAIN</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
